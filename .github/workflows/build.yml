@@ -13,10 +13,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: jurplel/install-qt-action@v4
+      - name: Install Qt 6
+        uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.3'
-          modules: 'qtwebengine'
+          modules: 'qtwebengine qtwebchannel'
           cache: true
-      - run: cmake -S . -B build
-      - run: cmake --build build --config Release --parallel
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
